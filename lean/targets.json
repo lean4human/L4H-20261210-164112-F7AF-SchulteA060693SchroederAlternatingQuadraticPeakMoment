@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-164112-F7AF-SchulteA060693SchroederAlternatingQuadraticPeakMoment",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For nonnegative integers $n$ and $k$, let $T(n,k)$ be the number of Schröder paths from $(0,0)$ to $(2n,0)$ with exactly $k$ peaks. The permitted steps are $U=(1,1)$, $D=(1,-1)$ and $H=(2,0)$. Every vertex must have nonnegative height. A peak is a pair of consecutive steps $UD$.\n\nProve that for every $n\\ge 0$,\n$$\n\\sum_{k=0}^{n}(-1)^k T(n,k)(n+1-k)^2 = 1+n+n^2.\n$$",
+          "title": "Schulte’s OEIS A060693 conjecture on the alternating quadratic peak moment of Schröder paths",
+          "value": "This identity gives a quadratic polynomial in the semilength for a signed weighted sum of the peak-count distribution of large Schröder paths."
+        },
+        "zh": {
+          "statement": "对非负整数 $n$ 和 $k$，令 $T(n,k)$ 为从 $(0,0)$ 到 $(2n,0)$、恰有 $k$ 个峰的施罗德路径数。允许的步为 $U=(1,1)$、$D=(1,-1)$ 和 $H=(2,0)$，每个顶点的高度均须非负。一个峰指相邻的两步 $UD$。\n\n证明对每个 $n\\ge 0$，均有\n$$\n\\sum_{k=0}^{n}(-1)^k T(n,k)(n+1-k)^2 = 1+n+n^2.\n$$",
+          "title": "Schulte 关于施罗德路径峰数的交错二次矩猜想（OEIS A060693）",
+          "value": "该恒等式把大施罗德路径峰数分布的带符号加权和化为关于半长的二次多项式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Werner Schulte"
+        ],
+        "locator": "A060693, FORMULA (%F), final conjecture dated January 11, 2017 by Werner Schulte. NAME (%N) and COMMENTS (%C), the comment by Emeric Deutsch dated December 6, 2003, specify the path count.",
+        "path": "README.md",
+        "prior_credit": "Werner Schulte proposed the identity on January 11, 2017. The TrureTuring contributors established the full identity in the fixed declaration D5.S1.Recurrence.Invariants.SchroederPeakAlternatingQuadraticMoment.schulte_a060693 at commit 5c944556f920f3b2806b458e82866ad0544e7b5b. Their mem_schroeder_iff and T_first_return_recurrence justify the path model and identify the recursive counting function.",
+        "revision": "4135049975ff391c12ea598c109677b2eb6e58bb",
+        "sha256": "6fef9188b2b224cc7e6becd408aa53090ec760de09df5410a07b60c802eeea6c"
+      },
+      "state": "preparing",
+      "target_digest": "ee52e776b4870257284c729aade738fad658de413e82c8c337a0e890a65fa677"
+    }
+  }
 }
