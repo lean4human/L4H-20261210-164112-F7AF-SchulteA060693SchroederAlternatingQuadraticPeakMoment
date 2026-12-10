@@ -24,6 +24,30 @@
           "value": "该恒等式把大施罗德路径峰数分布的带符号加权和化为关于半长的二次多项式。"
         }
       },
+      "review": {
+        "boundary_cases": "The initial row counts the empty path. At zero peak count the negative predecessor contributes zero. The zero semilength and maximal peak index are included in the signed moment.",
+        "correspondence": {
+          "conclusion": "The integer sum from peak index zero through the semilength has the stated alternating sign and squared weight and equals the same quadratic polynomial.",
+          "correspondence": "The zero row, horizontal branch, guarded immediate return and nonempty first return reproduce the path count. The integer coercions and finite bounds give the source equality.",
+          "definitions": "The target defines the peak-counted large Schröder triangle by first return. The fixed upstream model realizes the step displacements, height constraint and adjacent up-down peak count.",
+          "hypotheses": "Semilength and peak count are natural numbers. Paths have nonnegative height, and horizontal steps can lie on the axis. The equality has no additional premises.",
+          "reviewer": "site-review-Cls00MhsqWpd32SSUykAtWrdi2P4qnRCWUV1j9DtZe8",
+          "scope": "The target is the full January 11, 2017 conjecture for every natural semilength. The January 9 formulas are asserted identities. The fixed TrureTuring theorem proves the January 11 conjecture.",
+          "source_statement": "The final FORMULA item of OEIS A060693 gives Schulte’s alternating quadratic identity. NAME and Deutsch’s COMMENTS define the count, and EXAMPLE displays the zero row."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its recurrence locally. The solution candidate uses the fixed upstream path count, first-return recurrence and universal equality.",
+        "domains": "Semilength and peak count lie in Nat, the recurrence uses two bounded finite sums, and the signed moment is in Int.",
+        "evidence": {
+          "audit_sha256": "fad87d43f8fd414c92cb818a32904796f9166ca4bc3adbc251b667c6f167ec4c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4b1f2bb9de9930c7d4e6e4030972f7b4a1c9c9b889f573b3665eaf35a364d17e"
+        },
+        "nonvacuity": "The path model has a horizontal-only witness for each semilength. Every sum in the equality includes index zero.",
+        "preparer": "site-publication-4135049975ff391c12ea598c109677b2eb6e58bb",
+        "reviewer": "site-review-Cls00MhsqWpd32SSUykAtWrdi2P4qnRCWUV1j9DtZe8",
+        "source_sha256": "6fef9188b2b224cc7e6becd408aa53090ec760de09df5410a07b60c802eeea6c",
+        "target_digest": "ee52e776b4870257284c729aade738fad658de413e82c8c337a0e890a65fa677"
+      },
       "source": {
         "authors": [
           "Werner Schulte"
@@ -34,7 +58,7 @@
         "revision": "4135049975ff391c12ea598c109677b2eb6e58bb",
         "sha256": "6fef9188b2b224cc7e6becd408aa53090ec760de09df5410a07b60c802eeea6c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ee52e776b4870257284c729aade738fad658de413e82c8c337a0e890a65fa677"
     }
   }
