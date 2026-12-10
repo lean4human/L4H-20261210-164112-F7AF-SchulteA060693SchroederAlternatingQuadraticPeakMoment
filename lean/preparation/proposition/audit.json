@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty word has semilength and peak count zero. A path of semilength n has at most n up steps, so its peak count cannot exceed n.",
+      "clause": "path-count",
+      "conclusion": "The target recurrence gives the number of eligible paths with exactly the prescribed peak count via the fixed first-return theorem.",
+      "definitions": "The step words have horizontal weight twice the semilength, equal up and down counts, and nonnegative prefix height. The peak filter counts consecutive up-down pairs.",
+      "dependencies": "The upstream Step, peaks, T and both directions of mem_schroeder_iff identify the path count. T_first_return_recurrence connects it to the target.",
+      "hypotheses": "Every vertex must have nonnegative height. Horizontal steps have length two and are allowed at height zero.",
+      "nonvacuity": "The horizontal-only path exists for every natural semilength and has zero peaks.",
+      "quantifiers": "The count is defined for every natural semilength and every natural peak count through the two Nat arguments.",
+      "scope_and_credit": "The triangle and endpoints are in OEIS NAME. Emeric Deutsch gives the explicit steps and path convention in the 2003 COMMENTS entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When both parameters equal zero the empty path contributes one. A positive peak index gives an empty filtered set.",
+      "clause": "zero-row",
+      "conclusion": "The manuscript piecewise formula and the Lean conditional give the same initial row.",
+      "definitions": "The base conditional returns one at peak count zero and zero otherwise. The upstream path set at semilength zero is the singleton empty word.",
+      "dependencies": "The starting equation of a060693PeakCount agrees with the upstream definitions of schroeder, peaks and T at semilength zero.",
+      "hypotheses": "The two pieces exhaust the natural peak counts at zero semilength.",
+      "nonvacuity": "The unique empty path is the witness for the initial row’s nonzero entry.",
+      "quantifiers": "The base branch fixes semilength at zero and covers all natural peak indices.",
+      "scope_and_credit": "The zero row appears in OEIS EXAMPLE and is part of the range of Schulte’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to zero this class consists of the one-step horizontal path, whose peak count is zero.",
+      "clause": "horizontal-start",
+      "conclusion": "The successor branch uses the predecessor count with the same peak index for the horizontal-start class.",
+      "definitions": "Deleting the first horizontal step leaves a path of semilength n and unchanged peak count, which gives the first addend.",
+      "dependencies": "The horizontal branch of T_first_return_recurrence uses the strictly smaller semilength n.",
+      "hypotheses": "A horizontal step at height zero is allowed and has horizontal length two. Deleting it preserves the height constraint.",
+      "nonvacuity": "A horizontal first step and a horizontal-only suffix give an example in this class at every positive semilength.",
+      "quantifiers": "The horizontal-start class is part of the successor-row recurrence for every natural n and k.",
+      "scope_and_credit": "Deutsch specifies the permitted horizontal step. The fixed TrureTuring recurrence formalizes the associated count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k equal to zero the guard returns zero directly and avoids evaluating the predecessor using truncated natural subtraction.",
+      "clause": "immediate-return",
+      "conclusion": "At positive k the guard selects the predecessor count. At zero it gives the zero contribution stipulated by the negative-index convention.",
+      "definitions": "An initial consecutive up-down pair contributes one peak, leaving the suffix of semilength n with k minus one peaks.",
+      "dependencies": "T_first_return_recurrence has the same guard. The fixed first_return_peaks law supplies the one-peak increment for an empty interior.",
+      "hypotheses": "This first return has an empty interior. A positive requested peak index is necessary for a contribution.",
+      "nonvacuity": "The up-down pair followed by a horizontal suffix is a path with exactly one peak.",
+      "quantifiers": "The predecessor convention is used for every natural semilength and requested peak count in the successor recurrence.",
+      "scope_and_credit": "The negative-index convention expresses the same path count specified in OEIS and formalized by the fixed upstream recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The outer sum is empty when n is zero. Inside semilength n leaves the empty suffix. The peak split includes both endpoints.",
+      "clause": "nonempty-first-return",
+      "conclusion": "The nested sums give the manuscript’s third addend with complementary indices n minus i and k minus j in the second factor.",
+      "definitions": "The first return separates the nonempty inner path from the suffix. Their semilengths and peak counts are complementary, so the two counts are multiplied.",
+      "dependencies": "The fixed first-return decomposition and peak law yield T_first_return_recurrence. The finite bounds put both recursive semilengths below n plus one.",
+      "hypotheses": "The first closing down step returns to height zero. A nonempty inside adds no peak at the bounding steps under the stated path conditions.",
+      "nonvacuity": "For n at least one, an inner horizontal step and a horizontal suffix provide a concrete path in this class.",
+      "quantifiers": "The outer index runs through inside semilengths one to n by adding one to a Fin n index. The inside peak count runs from zero through k.",
+      "scope_and_credit": "The formula is the recurrence representation of Deutsch’s count. TrureTuring supplies the general first-return and peak-count correspondence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to zero there is one summand, with peak index zero and value one. The maximal peak index has weight one.",
+      "clause": "integer-moment",
+      "conclusion": "The target asserts the signed weighted sum equals the integer quadratic. Reordering the three addends on the right gives the source polynomial.",
+      "definitions": "The counts are cast to integers. The peak count is the exponent of negative one and the entire weight n plus one minus k is squared.",
+      "dependencies": "The candidate bridge rewrites every target count to T. The fixed schulte_a060693 theorem then has the same integer equality.",
+      "hypotheses": "The natural semilength is the sole quantified input. The equality has no additional premises.",
+      "nonvacuity": "Every natural semilength instantiates the proposition, and each finite sum includes index zero.",
+      "quantifiers": "The proposition quantifies over all natural semilengths. Fin (n + 1) includes each peak index from zero through n.",
+      "scope_and_credit": "Werner Schulte posed the identity in the January 11, 2017 FORMULA entry. The fixed TrureTuring theorem proves the full positive assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4b1f2bb9de9930c7d4e6e4030972f7b4a1c9c9b889f573b3665eaf35a364d17e",
+  "repository": "lean4human/L4H-20261210-164112-F7AF-SchulteA060693SchroederAlternatingQuadraticPeakMoment",
+  "reviewer_operation": "site-review-Cls00MhsqWpd32SSUykAtWrdi2P4qnRCWUV1j9DtZe8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript preserves the path model from OEIS A060693 NAME and COMMENTS, the zero row in EXAMPLE, and every term of the final January 11, 2017 FORMULA conjecture. The fixed upstream first-return theorem certifies the equivalent recurrence. The Lean finite ranges and integer casts preserve the inclusive peak bounds, alternating sign, squared weight and quadratic. The preceding January 9 entries are given as identities. The two translations and the frozen English source agree on the full universal target.",
+  "source_digest": "6fef9188b2b224cc7e6becd408aa53090ec760de09df5410a07b60c802eeea6c",
+  "target_id": "proposition"
+}

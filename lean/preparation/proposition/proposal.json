@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For nonnegative integers $n$ and $k$, let $T(n,k)$ be the number of Schröder paths from $(0,0)$ to $(2n,0)$ with exactly $k$ peaks. The permitted steps are $U=(1,1)$, $D=(1,-1)$ and $H=(2,0)$. Every vertex must have nonnegative height. A peak is a pair of consecutive steps $UD$.",
+      "id": "path-count",
+      "lean_fragment": "/-- Peak-counted large Schroeder paths, by first return. -/\ndef a060693PeakCount : Nat → Nat → Nat\n  | 0, k => if k = 0 then 1 else 0\n  | n + 1, k =>\n      a060693PeakCount n k +\n      (if 0 < k then a060693PeakCount n (k - 1) else 0) +\n      ∑ i : Fin n, ∑ j : Fin (k + 1),\n        a060693PeakCount ((i : Nat) + 1) j *\n          a060693PeakCount (n - ((i : Nat) + 1)) (k - (j : Nat))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty path is counted at $n=k=0$. Horizontal steps on the horizontal axis are allowed. The sum is evaluated over the integers. In Lean, $T$ is defined by the equivalent first-return recurrence, with $T(n,-1)=0$ by convention. For $n,k\\ge 0$ the recurrence is\n$$\nT(0,k)=\\begin{cases}1,&k=0,\\\\0,&k>0,\\end{cases}\n$$",
+      "id": "zero-row",
+      "lean_fragment": "def a060693PeakCount : Nat → Nat → Nat\n  | 0, k => if k = 0 then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nT(n+1,k)=T(n,k)+T(n,k-1)+\\sum_{i=1}^{n}\\sum_{j=0}^{k}T(i,j)T(n-i,k-j).\n$$\nThe three terms count paths beginning with $H$, paths beginning with $UD$, and paths beginning with $U$ whose first return follows a nonempty inner Schröder path of semilength $i$, respectively.",
+      "id": "horizontal-start",
+      "lean_fragment": "  | n + 1, k =>\n      a060693PeakCount n k +",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $T(n,-1)=0$ by convention. For $n,k\\ge 0$ the recurrence is",
+      "id": "immediate-return",
+      "lean_fragment": "(if 0 < k then a060693PeakCount n (k - 1) else 0) +",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nT(n+1,k)=T(n,k)+T(n,k-1)+\\sum_{i=1}^{n}\\sum_{j=0}^{k}T(i,j)T(n-i,k-j).\n$$\nThe three terms count paths beginning with $H$, paths beginning with $UD$, and paths beginning with $U$ whose first return follows a nonempty inner Schröder path of semilength $i$, respectively.",
+      "id": "nonempty-first-return",
+      "lean_fragment": "      ∑ i : Fin n, ∑ j : Fin (k + 1),\n        a060693PeakCount ((i : Nat) + 1) j *\n          a060693PeakCount (n - ((i : Nat) + 1)) (k - (j : Nat))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every $n\\ge 0$,\n$$\n\\sum_{k=0}^{n}(-1)^k T(n,k)(n+1-k)^2 = 1+n+n^2.\n$$",
+      "id": "integer-moment",
+      "lean_fragment": "\ndef wishpool_target_prop : Prop :=\n  ∀ n : Nat,\n    (∑ k : Fin (n + 1), (-1 : Int) ^ (k : Nat) *\n      (a060693PeakCount n k : Int) * ((n : Int) + 1 - (k : Nat)) ^ 2) =",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4135049975ff391c12ea598c109677b2eb6e58bb",
+  "reading": {
+    "en": {
+      "contribution": "The target represents the same peak counts by first return and states the integer identity for every natural semilength. The candidate proof connects the recurrence to the fixed upstream path model and invokes the corresponding theorem.",
+      "credit": "Werner Schulte posed the conjecture in OEIS A060693 on January 11, 2017. Emeric Deutsch specified the path convention in 2003. TrureTuring contributors supplied the full formal proof and the path-count correspondence.",
+      "motivation": "The alternating quadratic moment asks how the peak distribution of large Schröder paths combines into a polynomial in the semilength.",
+      "statement": "For nonnegative integers $n$ and $k$, let $T(n,k)$ be the number of Schröder paths from $(0,0)$ to $(2n,0)$ with exactly $k$ peaks. The permitted steps are $U=(1,1)$, $D=(1,-1)$ and $H=(2,0)$. Every vertex must have nonnegative height. A peak is a pair of consecutive steps $UD$.\n\nProve that for every $n\\ge 0$,\n$$\n\\sum_{k=0}^{n}(-1)^k T(n,k)(n+1-k)^2 = 1+n+n^2.\n$$",
+      "title": "Schulte’s OEIS A060693 conjecture on the alternating quadratic peak moment of Schröder paths"
+    },
+    "zh": {
+      "contribution": "目标以首返递推表示同一个峰数分布，对所有自然数半长陈述整数恒等式。候选解答将递推计数对应到固定的上游路径模型，再引用证明该恒等式的定理。",
+      "credit": "Werner Schulte 于 2017 年 1 月 11 日在 OEIS A060693 提出猜想。Emeric Deutsch 于 2003 年说明路径约定。TrureTuring 贡献者提供了完整的形式化证明与路径计数对应。",
+      "motivation": "这条恒等式把大施罗德路径的峰数分布通过交错二次加权求和，化为关于半长的多项式。",
+      "statement": "对非负整数 $n$ 和 $k$，令 $T(n,k)$ 为从 $(0,0)$ 到 $(2n,0)$、恰有 $k$ 个峰的施罗德路径数。允许的步为 $U=(1,1)$、$D=(1,-1)$ 和 $H=(2,0)$，每个顶点的高度均须非负。一个峰指相邻的两步 $UD$。\n\n证明对每个 $n\\ge 0$，均有\n$$\n\\sum_{k=0}^{n}(-1)^k T(n,k)(n+1-k)^2 = 1+n+n^2.\n$$",
+      "title": "Schulte 关于施罗德路径峰数的交错二次矩猜想（OEIS A060693）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-164112-F7AF-SchulteA060693SchroederAlternatingQuadraticPeakMoment",
+  "review_scope": {
+    "boundary_cases": "The initial row counts the empty path. At zero peak count the negative predecessor contributes zero. The zero semilength and maximal peak index are included in the signed moment.",
+    "correspondence": {
+      "conclusion": "The integer sum from peak index zero through the semilength has the stated alternating sign and squared weight and equals the same quadratic polynomial.",
+      "correspondence": "The zero row, horizontal branch, guarded immediate return and nonempty first return reproduce the path count. The integer coercions and finite bounds give the source equality.",
+      "definitions": "The target defines the peak-counted large Schröder triangle by first return. The fixed upstream model realizes the step displacements, height constraint and adjacent up-down peak count.",
+      "hypotheses": "Semilength and peak count are natural numbers. Paths have nonnegative height, and horizontal steps can lie on the axis. The equality has no additional premises.",
+      "reviewer": "site-review-Cls00MhsqWpd32SSUykAtWrdi2P4qnRCWUV1j9DtZe8",
+      "scope": "The target is the full January 11, 2017 conjecture for every natural semilength. The January 9 formulas are asserted identities. The fixed TrureTuring theorem proves the January 11 conjecture.",
+      "source_statement": "The final FORMULA item of OEIS A060693 gives Schulte’s alternating quadratic identity. NAME and Deutsch’s COMMENTS define the count, and EXAMPLE displays the zero row."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its recurrence locally. The solution candidate uses the fixed upstream path count, first-return recurrence and universal equality.",
+    "domains": "Semilength and peak count lie in Nat, the recurrence uses two bounded finite sums, and the signed moment is in Int.",
+    "nonvacuity": "The path model has a horizontal-only witness for each semilength. Every sum in the equality includes index zero.",
+    "preparer": "site-publication-4135049975ff391c12ea598c109677b2eb6e58bb",
+    "reviewer": "site-review-Cls00MhsqWpd32SSUykAtWrdi2P4qnRCWUV1j9DtZe8",
+    "source_sha256": "6fef9188b2b224cc7e6becd408aa53090ec760de09df5410a07b60c802eeea6c",
+    "target_digest": "ee52e776b4870257284c729aade738fad658de413e82c8c337a0e890a65fa677"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Werner Schulte"
+    ],
+    "locator": "A060693, FORMULA (%F), final conjecture dated January 11, 2017 by Werner Schulte. NAME (%N) and COMMENTS (%C), the comment by Emeric Deutsch dated December 6, 2003, specify the path count.",
+    "path": "README.md",
+    "prior_credit": "Werner Schulte proposed the identity on January 11, 2017. The TrureTuring contributors established the full identity in the fixed declaration D5.S1.Recurrence.Invariants.SchroederPeakAlternatingQuadraticMoment.schulte_a060693 at commit 5c944556f920f3b2806b458e82866ad0544e7b5b. Their mem_schroeder_iff and T_first_return_recurrence justify the path model and identify the recursive counting function.",
+    "revision": "4135049975ff391c12ea598c109677b2eb6e58bb",
+    "sha256": "6fef9188b2b224cc7e6becd408aa53090ec760de09df5410a07b60c802eeea6c"
+  },
+  "source_digest": "6fef9188b2b224cc7e6becd408aa53090ec760de09df5410a07b60c802eeea6c",
+  "sources": {
+    "README.md": {
+      "sha256": "6fef9188b2b224cc7e6becd408aa53090ec760de09df5410a07b60c802eeea6c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Peak-counted large Schroeder paths, by first return. -/\ndef a060693PeakCount : Nat → Nat → Nat\n  | 0, k => if k = 0 then 1 else 0\n  | n + 1, k =>\n      a060693PeakCount n k +\n      (if 0 < k then a060693PeakCount n (k - 1) else 0) +\n      ∑ i : Fin n, ∑ j : Fin (k + 1),\n        a060693PeakCount ((i : Nat) + 1) j *\n          a060693PeakCount (n - ((i : Nat) + 1)) (k - (j : Nat))\ntermination_by n k => n\ndecreasing_by all_goals omega\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : Nat,\n    (∑ k : Fin (n + 1), (-1 : Int) ^ (k : Nat) *\n      (a060693PeakCount n k : Int) * ((n : Int) + 1 - (k : Nat)) ^ 2) =\n        (n : Int) ^ 2 + n + 1\n",
+    "state": "preparing",
+    "target_digest": "ee52e776b4870257284c729aade738fad658de413e82c8c337a0e890a65fa677"
+  },
+  "target_id": "proposition"
+}
