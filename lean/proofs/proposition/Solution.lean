@@ -10,10 +10,13 @@ private theorem a060693_count_eq (n k : Nat) : a060693PeakCount n k = T n k := b
   | h n ih =>
       cases n with
       | zero =>
+          rw [a060693PeakCount, T, schroeder, Finset.filter_singleton]
+          have hp : peaks [] = 0 := rfl
+          rw [hp]
           by_cases hk : k = 0
           · subst k
-            simp [a060693PeakCount, T, schroeder, peaks]
-          · simp [a060693PeakCount, T, schroeder, peaks, hk, Ne.symm hk]
+            simp
+          · simp [hk,Ne.symm hk]
       | succ n =>
           rw [a060693PeakCount, T_first_return_recurrence]
           have hprev (b : Nat) : a060693PeakCount n b = T n b :=
